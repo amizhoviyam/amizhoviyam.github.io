@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>திருப்பாவை புத்தகங்கள் · Thiruppavai Books</title>
-<meta name="description" content="Illustrated Thiruppavai picture books for children — order online.">
+<title>AmizhOviyam · Illustrated Tamil booklets</title>
+<meta name="description" content="AmizhOviyam — illustrated Tamil picture booklets for children. Order online.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Tamil:wght@500;700&family=Noto+Sans+Tamil:wght@400;600&display=swap" rel="stylesheet">
@@ -13,6 +13,7 @@
    SHOP SETTINGS — change these to your own details
    ============================================================ */
 const SHOP = {
+  name: "AmizhOviyam",          // brand name shown on the site and in order messages
   whatsapp: "919677396896",     // your WhatsApp number with country code, digits only, e.g. 919876543210
   email: "",                    // optional: orders@example.com (used if WhatsApp is not set)
   upi: "",                      // optional: your UPI ID, e.g. name@okaxis — shown after the order
@@ -20,10 +21,13 @@ const SHOP = {
   shipping: 60,                 // delivery charge per order (0 = free)
   freeShippingFrom: 1000,       // free delivery when the order total reaches this (0 = never)
   books: [
-    { id: "b1", title: "திருப்பாவை — முதல் பத்து", en: "Thiruppavai · Songs 1–10",  price: 770, img: "images/cover-1-10.jpg" },
-    { id: "b2", title: "திருப்பாவை — இரண்டாம் பத்து", en: "Thiruppavai · Songs 11–20", price: 770, img: "images/cover-11-20.jpg" },
-    { id: "b3", title: "திருப்பாவை — மூன்றாம் பத்து", en: "Thiruppavai · Songs 21–30", price: 770, img: "images/cover-21-30.jpg" },
+    { id: "b1", title: "திருப்பாவை — முதல் பத்து", series: "thiruppavai", en: "Thiruppavai · Songs 1–10",  price: 770, img: "images/cover-1-10.jpg" },
+    { id: "b2", title: "திருப்பாவை — இரண்டாம் பத்து", series: "thiruppavai", en: "Thiruppavai · Songs 11–20", price: 770, img: "images/cover-11-20.jpg" },
+    { id: "b3", title: "திருப்பாவை — மூன்றாம் பத்து", series: "thiruppavai", en: "Thiruppavai · Songs 21–30", price: 770, img: "images/cover-21-30.jpg" },
   ],
+  series: {                     // one entry per booklet series; add new ones here
+    thiruppavai: { title: "திருப்பாவை", en: "Thiruppavai — Aandal's 30 songs" },
+  },
   setPrice: 0,                  // price for all three books together (0 = no set offer)
 };
 </script>
@@ -54,7 +58,12 @@ img{max-width:100%;display:block}
 
 header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
-.brand{font-family:"Noto Serif Tamil",serif;font-weight:700;color:var(--maroon);text-decoration:none;font-size:1.15rem}
+.brand{font-family:Georgia,"Noto Serif Tamil",serif;font-weight:700;color:var(--maroon);text-decoration:none;font-size:1.3rem;line-height:1.1}
+.brand small{display:block;font:400 .72rem system-ui,sans-serif;color:var(--muted);letter-spacing:.04em}
+.eyebrow{color:var(--gold);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem;font-family:system-ui,sans-serif}
+.series-h{margin:8px 0 16px;color:var(--green);font-size:1.3rem}
+.series-h .en{display:inline;margin-left:8px}
+.series+.series{margin-top:36px}
 .cartbtn{display:inline-flex;align-items:center;gap:8px;background:var(--maroon);color:#fff;border:0;border-radius:999px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
 .cartbtn .n{background:#fff;color:var(--maroon);border-radius:999px;min-width:22px;height:22px;display:inline-grid;place-items:center;font-size:.8rem}
 
@@ -95,6 +104,7 @@ section{padding:40px 0}
 .qty output{min-width:28px;text-align:center;font-weight:600}
 .add{flex:1;height:38px;border:0;border-radius:10px;background:var(--maroon);color:#fff;font:inherit;font-weight:600;cursor:pointer}
 .set{margin-top:20px;background:linear-gradient(135deg,var(--maroon),var(--maroon-2));color:#fff;border-radius:16px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.set[hidden]{display:none}
 .set h3{color:#fff}
 .set .en{color:#ffe6ea}
 .set button{background:#fff;color:#7d1d2c;border:0;border-radius:999px;padding:10px 20px;font:inherit;font-weight:700;cursor:pointer}
@@ -142,13 +152,14 @@ dialog .x{position:absolute;top:8px;right:8px;background:#fff;border:0;border-ra
 <body>
 
 <header class="top"><div class="wrap">
-  <a class="brand" href="#">கோதைத் தமிழுடன்</a>
+  <a class="brand" href="#">AmizhOviyam<small>Illustrated Tamil booklets</small></a>
   <a class="cartbtn" href="#order">🛒 ஆர்டர் <span class="n" id="cartCount">0</span></a>
 </div></header>
 
 <main>
 <div class="wrap hero">
   <div>
+    <div class="eyebrow">AmizhOviyam · புதிய வெளியீடு · New series</div>
     <h1>திருப்பாவை<span class="en" style="font-size:1.1rem;margin-top:6px">Illustrated picture books for children</span></h1>
     <p>ஆண்டாள் அருளிச்செய்த 30 பாடல்கள் — ஒவ்வொரு பாடலுக்கும் வண்ணப் படங்கள், அரும்பதங்களின் பொருள், குழந்தைகளுக்கான எளிய கதைக் காட்சிகள்.</p>
     <p style="font-size:.95rem">All 30 songs of Aandal's Thiruppavai in three beautifully illustrated books — each song with 8 picture scenes, the lyrics and word meanings.</p>
@@ -178,8 +189,8 @@ dialog .x{position:absolute;top:8px;right:8px;background:#fff;border:0;border-ra
 </div></section>
 
 <section id="books"><div class="wrap">
-  <div class="sec-h"><div class="orn">✦ ✦ ✦</div><h2>புத்தகங்கள்<span class="en">The books</span></h2></div>
-  <div class="books" id="bookList"></div>
+  <div class="sec-h"><div class="orn">✦ ✦ ✦</div><h2>எங்கள் புத்தகங்கள்<span class="en">Our booklets</span></h2></div>
+  <div id="bookList"></div>
   <div class="set" id="setOffer" hidden>
     <div><h3>மூன்று புத்தகங்களும் சேர்த்து<span class="en">Complete set — all 30 songs</span></h3></div>
     <div style="display:flex;align-items:center;gap:16px"><span class="price" style="color:#fff" id="setPrice"></span><button id="addSet">தொகுப்பைச் சேர் · Add set</button></div>
@@ -211,7 +222,7 @@ dialog .x{position:absolute;top:8px;right:8px;background:#fff;border:0;border-ra
 </div></section>
 </main>
 
-<footer><div class="wrap">ஆண்டாள் திருவடிகளே சரணம் · Illustrated Thiruppavai books</div></footer>
+<footer><div class="wrap"><b>AmizhOviyam</b> · Illustrated Tamil booklets for children<br><small>ஆண்டாள் திருவடிகளே சரணம்</small></div></footer>
 
 <dialog id="zoom"><button class="x" aria-label="Close">✕</button><img alt=""></dialog>
 <div class="toast" id="toast"></div>
@@ -220,14 +231,14 @@ dialog .x{position:absolute;top:8px;right:8px;background:#fff;border:0;border-ra
 const $ = s => document.querySelector(s);
 const money = n => SHOP.currency + n.toLocaleString("en-IN");
 let cart = {};                       // id -> qty ; "set" -> qty
-try { cart = JSON.parse(localStorage.getItem("tp-cart")) || {}; } catch(e) {}
-const save = () => { try { localStorage.setItem("tp-cart", JSON.stringify(cart)); } catch(e) {} };
+try { cart = JSON.parse(localStorage.getItem("ao-cart")) || {}; } catch(e) {}
+const save = () => { try { localStorage.setItem("ao-cart", JSON.stringify(cart)); } catch(e) {} };
 
 // hero fan
 $("#fan").innerHTML = [1,2,0].map(i => `<img src="${SHOP.books[i].img}" alt="${SHOP.books[i].en}">`).join("");
 
 // book cards
-$("#bookList").innerHTML = SHOP.books.map(b => `
+const card = b => `
   <article class="book">
     <img src="${b.img}" alt="${b.en} cover" data-zoom="${b.img}" loading="lazy">
     <div class="b">
@@ -240,7 +251,11 @@ $("#bookList").innerHTML = SHOP.books.map(b => `
         <button type="button" class="add" data-add="${b.id}">சேர் · Add</button>
       </div>
     </div>
-  </article>`).join("");
+  </article>`;
+$("#bookList").innerHTML = Object.entries(SHOP.series).map(([key, s]) => {
+  const list = SHOP.books.filter(b => b.series === key);
+  return list.length ? `<div class="series"><h3 class="series-h">${s.title}<span class="en">${s.en}</span></h3><div class="books">${list.map(card).join("")}</div></div>` : "";
+}).join("");
 
 if (SHOP.setPrice > 0) {
   $("#setOffer").hidden = false;
@@ -295,7 +310,7 @@ $("#form").addEventListener("submit", e => {
   for (const id of ["name","phone","pin","addr"]) if (!f(id)) { $("#"+id).focus(); toast("தயவுசெய்து நிரப்பவும் · Please fill this"); return; }
   const t = totals();
   const msg = [
-    "🙏 திருப்பாவை புத்தக ஆர்டர் / Book order", "",
+    `🙏 ${SHOP.name} — புத்தக ஆர்டர் / Book order`, "",
     ...items().map(i => `• ${i.name} × ${i.qty} = ${money(i.qty*i.price)}`),
     `Delivery: ${t.ship ? money(t.ship) : "Free"}`,
     `*Total: ${money(t.total)}*`, "",
@@ -303,7 +318,7 @@ $("#form").addEventListener("submit", e => {
     f("notes") ? `Notes: ${f("notes")}` : ""
   ].filter(Boolean).join("\n");
   if (hasWA) window.open(`https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
-  else if (SHOP.email) location.href = `mailto:${SHOP.email}?subject=${encodeURIComponent("Thiruppavai book order")}&body=${encodeURIComponent(msg)}`;
+  else if (SHOP.email) location.href = `mailto:${SHOP.email}?subject=${encodeURIComponent(SHOP.name + " book order")}&body=${encodeURIComponent(msg)}`;
   else { toast("Shop WhatsApp number not set yet"); return; }
   $("#upiLine").innerHTML = SHOP.upi ? `பணம் செலுத்த UPI: <b>${SHOP.upi}</b> — ${money(t.total)}` : "We'll reply soon with payment details.";
   $("#done").classList.add("show");
