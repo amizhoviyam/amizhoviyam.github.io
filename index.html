@@ -16,10 +16,10 @@ const SHOP = {
   name: "AmizhOviyam",          // brand name shown on the site and in order messages
   whatsapp: "919677396896",     // your WhatsApp number with country code, digits only, e.g. 919876543210
   email: "",                    // optional: orders@example.com (used if WhatsApp is not set)
-  upi: "",                      // optional: your UPI ID, e.g. name@okaxis — shown after the order
+  upi: "er.angayarkanni-2@oksbi",                      // optional: your UPI ID, e.g. name@okaxis — shown after the order
   currency: "₹",
-  shipping: 60,                 // delivery charge per order (0 = free)
-  freeShippingFrom: 1000,       // free delivery when the order total reaches this (0 = never)
+  shipping: 50,                 // delivery charge per order (0 = free)
+  freeShippingFrom: 0,          // free delivery when the order total reaches this (0 = never)
   books: [
     { id: "b1", title: "திருப்பாவை — முதல் பத்து", series: "thiruppavai", en: "Thiruppavai — Illustrated Edition · Songs 1–10",  price: 770, img: "images/cover-1-10.jpg" },
     { id: "b2", title: "திருப்பாவை — இரண்டாம் பத்து", series: "thiruppavai", en: "Thiruppavai — Illustrated Edition · Songs 11–20", price: 770, img: "images/cover-11-20.jpg" },
@@ -71,6 +71,10 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;h
 .hero h1{font-size:clamp(2rem,5vw,3.2rem);color:var(--maroon)}
 .hero p{font-size:1.1rem;color:var(--muted);max-width:46ch}
 .hero .cta{display:inline-block;margin-top:16px;background:var(--green);color:#fff;padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:600}
+.hero-price{display:inline-flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 0 4px;padding:10px 18px;border:2px solid var(--gold);border-radius:14px;background:var(--card)}
+.hero-price b{font-size:1.7rem;color:var(--green);line-height:1}
+.hero-price span{color:var(--muted);font-size:.95rem}
+.hero .cta{margin-left:0}
 .fan{position:relative;aspect-ratio:1/.85}
 .fan img{position:absolute;width:62%;border-radius:10px;box-shadow:var(--shadow);border:4px solid #fff}
 .fan img:nth-child(1){left:0;top:12%;transform:rotate(-7deg)}
@@ -163,6 +167,7 @@ dialog .x{position:absolute;top:8px;right:8px;background:#fff;border:0;border-ra
     <h1>திருப்பாவை<span class="en" style="font-size:1.1rem;margin-top:6px">Thiruppavai — Illustrated Edition</span></h1>
     <p>ஆண்டாள் அருளிச்செய்த 30 பாடல்கள் — ஒவ்வொரு பாடலுக்கும் வண்ணப் படங்கள், அரும்பதங்களின் பொருள், குழந்தைகளுக்கான எளிய கதைக் காட்சிகள்.</p>
     <p style="font-size:.95rem"><i>Thiruppavai — Illustrated Edition</i>: all 30 songs of Aandal in three beautifully illustrated books — each song with 8 illustrated scenes, the lyrics and word meanings.</p>
+    <div class="hero-price" id="heroPrice"></div>
     <a class="cta" href="#books">புத்தகங்களைப் பார்க்க · See the books</a>
   </div>
   <div class="fan" id="fan"></div>
@@ -234,6 +239,9 @@ let cart = {};                       // id -> qty ; "set" -> qty
 try { cart = JSON.parse(localStorage.getItem("ao-cart")) || {}; } catch(e) {}
 const save = () => { try { localStorage.setItem("ao-cart", JSON.stringify(cart)); } catch(e) {} };
 
+// hero price — taken from the book prices and delivery charge above
+{ const ps = SHOP.books.map(b=>b.price), lo = Math.min(...ps), same = ps.every(p=>p===lo);
+  $("#heroPrice").innerHTML = `<b>${same ? "" : "from "}${money(lo)}</b><span>ஒரு புத்தகம் · per book</span><span>+ ${SHOP.shipping ? money(SHOP.shipping) + " டெலிவரி · delivery" : "இலவச டெலிவரி · free delivery"}</span>`; }
 // hero fan
 $("#fan").innerHTML = [1,2,0].map(i => `<img src="${SHOP.books[i].img}" alt="${SHOP.books[i].en}">`).join("");
 
@@ -320,7 +328,8 @@ $("#form").addEventListener("submit", e => {
   if (hasWA) window.open(`https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
   else if (SHOP.email) location.href = `mailto:${SHOP.email}?subject=${encodeURIComponent(SHOP.name + " book order")}&body=${encodeURIComponent(msg)}`;
   else { toast("Shop WhatsApp number not set yet"); return; }
-  $("#upiLine").innerHTML = SHOP.upi ? `பணம் செலுத்த UPI: <b>${SHOP.upi}</b> — ${money(t.total)}` : "We'll reply soon with payment details.";
+  const upiLink = `upi://pay?pa=${encodeURIComponent(SHOP.upi)}&pn=${encodeURIComponent(SHOP.name)}&am=${t.total}&cu=INR&tn=${encodeURIComponent(SHOP.name + " book order")}`;
+  $("#upiLine").innerHTML = SHOP.upi ? `பணம் செலுத்த UPI · Pay by UPI: <b>${SHOP.upi}</b> — <b>${money(t.total)}</b><br><a class="send" style="display:inline-block;width:auto;padding:10px 22px;text-decoration:none;margin-top:10px" href="${upiLink}">UPI ஆப்பில் செலுத்து · Pay with UPI app</a><br><small>GPay / PhonePe / Paytm. On a computer, pay to the UPI ID above from your phone.</small>` : "We'll reply soon with payment details.";
   $("#done").classList.add("show");
 });
 
