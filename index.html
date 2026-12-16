@@ -253,7 +253,6 @@ footer a{color:inherit}
     <p>ஆண்டாள் அருளிச்செய்த 30 பாடல்கள் — ஒவ்வொரு பாடலுக்கும் வண்ணப் படங்கள், அரும்பதங்களின் பொருள், குழந்தைகளுக்கான எளிய கதைக் காட்சிகள்.</p>
     <p style="font-size:.95rem"><i>Thiruppavai — Illustrated Edition</i>: all 30 songs of Aandal in three beautifully illustrated books — each song with 8 illustrated scenes, the lyrics and word meanings.</p>
     <a class="cta" href="#books">புத்தகங்களைப் பார்க்க · See the books <span class="tap" aria-hidden="true">👆</span> <small class="taptxt">இங்கே அழுத்தவும் · Click here</small></a>
-    <div class="hero-price" id="heroPrice"></div>
   </div>
   <div class="fan-wrap">
     <div class="fan" id="fan" tabindex="0" aria-label="Book covers — swipe or use arrows"></div>
@@ -370,9 +369,6 @@ let cart = {};                       // id -> qty ; "set" -> qty
 try { cart = JSON.parse(localStorage.getItem("ao-cart")) || {}; } catch(e) {}
 const save = () => { try { localStorage.setItem("ao-cart", JSON.stringify(cart)); } catch(e) {} };
 
-// hero price — taken from the book prices and delivery charge above
-{ const ps = SHOP.books.map(b=>b.price), lo = Math.min(...ps), same = ps.every(p=>p===lo);
-  $("#heroPrice").innerHTML = `<b>${same ? "" : "from "}${money(lo)}</b><span>ஒரு புத்தகம் · per book</span><span>+ ${SHOP.shipping ? money(SHOP.shipping) + " டெலிவரி · delivery" : "இலவச டெலிவரி · free delivery"}</span>`; }
 // upcoming editions
 const ICONS = {
   lamp: `<path d="M22 58 Q50 84 78 58 Z" fill="#7d1d2c" opacity=".9"/><path d="M22 58 Q50 84 78 58" stroke="#9a6a1c" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M74 60 L86 54" stroke="#9a6a1c" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 78 L36 86 H64 L62 78" stroke="#9a6a1c" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 52 C40 40 46 30 50 16 C54 30 60 40 50 52 Z" fill="#f2b33d" stroke="#c9771b" stroke-width="1.6"/><path d="M50 48 C46 42 48 36 50 30 C52 36 54 42 50 48 Z" fill="#fff3c4"/>`,
