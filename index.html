@@ -87,11 +87,20 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;h
 .hero-price b{font-size:1.7rem;color:var(--green);line-height:1}
 .hero-price span{color:var(--muted);font-size:.95rem}
 .hero .cta{margin-left:0}
-.fan{position:relative;aspect-ratio:1/.85}
-.fan img{position:absolute;width:62%;border-radius:10px;box-shadow:var(--shadow);border:4px solid #fff}
-.fan img:nth-child(1){left:0;top:12%;transform:rotate(-7deg)}
-.fan img:nth-child(2){right:0;top:12%;transform:rotate(7deg)}
-.fan img:nth-child(3){left:19%;top:0;z-index:2}
+.fan-wrap{display:flex;flex-direction:column;align-items:center;gap:10px}
+.fan{position:relative;aspect-ratio:1/.85;width:100%;touch-action:pan-y;user-select:none;outline:none}
+.fan img{position:absolute;width:62%;left:19%;top:0;border-radius:10px;box-shadow:var(--shadow);border:4px solid #fff;cursor:pointer;
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),left .45s cubic-bezier(.2,.8,.2,1),top .45s,opacity .45s,filter .45s;-webkit-user-drag:none}
+.fan img.p0{left:19%;top:0;z-index:3;transform:none}
+.fan img.p1{left:38%;top:12%;z-index:2;transform:rotate(7deg) scale(.92);filter:brightness(.92)}
+.fan img.p2{left:0;top:12%;z-index:1;transform:rotate(-7deg) scale(.92);filter:brightness(.92)}
+.fan-ctl{display:flex;align-items:center;gap:14px}
+.fan-ctl button.arw{width:40px;height:40px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--maroon);font-size:1.3rem;cursor:pointer;box-shadow:var(--shadow)}
+.fan-ctl .lbl{min-width:190px;text-align:center;font-weight:600;color:var(--maroon);font-size:.95rem}
+.fan-ctl .lbl small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:4px}
+.dots button{width:9px;height:9px;border-radius:999px;border:0;padding:0;background:var(--line);cursor:pointer}
+.dots button.on{background:var(--maroon);width:22px}
 
 section{padding:40px 0}
 .sec-h{text-align:center;margin-bottom:28px}
@@ -219,7 +228,11 @@ dialog .x{position:absolute;top:8px;right:8px;background:#fff;border:0;border-ra
     <div class="hero-price" id="heroPrice"></div>
     <a class="cta" href="#books">புத்தகங்களைப் பார்க்க · See the books</a>
   </div>
-  <div class="fan" id="fan"></div>
+  <div class="fan-wrap">
+    <div class="fan" id="fan" tabindex="0" aria-label="Book covers — swipe or use arrows"></div>
+    <div class="fan-ctl"><button class="arw" id="fanPrev" aria-label="Previous cover">‹</button><div class="lbl" id="fanLbl"></div><button class="arw" id="fanNext" aria-label="Next cover">›</button></div>
+    <div class="dots" id="fanDots"></div>
+  </div>
 </div>
 
 <section><div class="wrap">
@@ -330,7 +343,24 @@ $("#upcList").innerHTML = SHOP.upcoming.map(u => {
 }).join("");
 
 // hero fan
-$("#fan").innerHTML = [1,2,0].map(i => `<img src="${SHOP.books[i].img}" alt="${SHOP.books[i].en}">`).join("");
+// hero cover carousel: tap a cover, use the arrows / dots, or swipe left-right
+{ const fan = $("#fan"), n = SHOP.books.length; let cur = 0;
+  fan.innerHTML = SHOP.books.map((b,i) => `<img src="${b.img}" alt="${b.en} cover" data-i="${i}" draggable="false">`).join("");
+  $("#fanDots").innerHTML = SHOP.books.map((b,i) => `<button aria-label="${b.en}" data-dot="${i}"></button>`).join("");
+  const show = i => { cur = (i + n) % n;
+    fan.querySelectorAll("img").forEach(im => { const d = (+im.dataset.i - cur + n) % n; im.className = "p" + Math.min(d,2); });
+    const b = SHOP.books[cur]; $("#fanLbl").innerHTML = `${b.title.split("—").pop().trim()}<small>${b.en.split("·").pop().trim()} · ${cur+1} / ${n}</small>`;
+    $("#fanDots").querySelectorAll("button").forEach((d,k) => d.classList.toggle("on", k === cur)); };
+  fan.addEventListener("click", e => { const im = e.target.closest("img"); if (!im || moved) return;
+    const i = +im.dataset.i; i === cur ? show(cur + 1) : show(i); });
+  $("#fanPrev").onclick = () => show(cur - 1); $("#fanNext").onclick = () => show(cur + 1);
+  $("#fanDots").onclick = e => { const d = e.target.closest("[data-dot]"); if (d) show(+d.dataset.dot); };
+  fan.addEventListener("keydown", e => { if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1); });
+  let x0 = null, moved = false;
+  fan.addEventListener("pointerdown", e => { x0 = e.clientX; moved = false; });
+  fan.addEventListener("pointerup", e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) { moved = true; show(cur + (dx < 0 ? 1 : -1)); setTimeout(() => moved = false, 50); } });
+  show(0); }
 
 // book cards
 const card = b => `
