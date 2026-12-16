@@ -29,14 +29,15 @@ const SHOP = {
     thiruppavai: { title: "திருப்பாவை", en: "Thiruppavai — Illustrated Edition" },
   },
   upcoming: [                   // "Upcoming Illustrated Editions" — add img: "images/xxx.jpg" when a cover is ready
-    { mark: "நெ", title: "திருப்பாவை வாழ்க்கை நெறிகள்", en: "Thiruppavai Life Rules", note: "Separate set · Spiritual Take Away stickers" },
-    { mark: "ந", title: "திருவாசகம் — நமச்சிவாய வாழ்க", en: "Thiruvasagam — Namachivaya Vazhga", note: "Selected lines" },
-    { mark: "Aa", title: "சிறுகதைகள் (ஆங்கிலம்)", en: "Short Stories in English", list: ["Schools in 2050", "The Two Wolves", "A Grain of Sand"] },
-    { mark: "எ", title: "எட்டுத்தொகை", en: "Ettuthogai Poems" },
-    { mark: "அ·A", title: "தமிழ் ஒலி · ஆங்கில ஃபோனிக்ஸ்", en: "Tamil Sounds with English Phonics" },
-    { mark: "அ", title: "அபிராமி அந்தாதி", en: "Abirami Andhadhi" },
-    { mark: "பொ", title: "பொன்னியின் செல்வன்", en: "Ponniyin Selvan" },
-    { mark: "சி", title: "சிவகாமியின் சபதம்", en: "Sivagamiyin Sabadham" },
+    { icon: "lamp", mark: "நெ", title: "திருப்பாவை வாழ்க்கை நெறிகள்", en: "Thiruppavai Life Rules", note: "Separate set · Spiritual Take Away stickers" },
+    { icon: "trident", mark: "ந", title: "திருவாசகம் — நமச்சிவாய வாழ்க", en: "Thiruvasagam — Namachivaya Vazhga", note: "Selected lines" },
+    { icon: "book", mark: "Aa", title: "சிறுகதைகள் (ஆங்கிலம்)", en: "Short Stories in English", list: ["Schools in 2050", "The Two Wolves", "A Grain of Sand"] },
+    { icon: "palm", mark: "எ", title: "எட்டுத்தொகை", en: "Ettuthogai Poems" },
+    { icon: "sound", mark: "அ·A", title: "தமிழ் ஒலி · ஆங்கில ஃபோனிக்ஸ்", en: "Tamil Sounds with English Phonics" },
+    { icon: "moon", mark: "அ", title: "அபிராமி அந்தாதி", en: "Abirami Andhadhi" },
+    { icon: "ship", mark: "பொ", title: "பொன்னியின் செல்வன்", en: "Ponniyin Selvan" },
+    { icon: "bells", mark: "சி", title: "சிவகாமியின் சபதம்", en: "Sivagamiyin Sabadham" },
+    { icon: "yali", mark: "யா", title: "யாளி — வரலாறு", en: "Yali — Its Story & History", list: ["Mythical lion-elephant guardian", "On Tamil temple pillars, Pallava to Nayak times"] },
   ],
   setPrice: 0,                  // price for all three books together (0 = no set offer)
 };
@@ -178,6 +179,8 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
   background:radial-gradient(circle at 50% 40%,#fff6e0 0,#f3e2bd 45%,#e6cc95 100%)}
 .frame .art img{width:100%;height:100%;object-fit:cover}
 .frame .art .mk{font-family:"Noto Serif Tamil",Georgia,serif;font-size:3.4rem;font-weight:700;color:#7d1d2c;opacity:.85}
+.frame .art .emb{width:62%;height:62%;filter:drop-shadow(0 2px 2px rgba(80,40,0,.15))}
+.frame .art .mk.sm{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);font-size:.95rem;opacity:.7}
 .frame .art .orn{position:absolute;color:#b8862b;font-size:1.1rem;line-height:1}
 .frame .art .o1{top:8px;left:10px}.frame .art .o2{top:8px;right:10px}.frame .art .o3{bottom:8px;left:10px}.frame .art .o4{bottom:8px;right:10px}
 .frame .soon{position:absolute;top:14px;right:-6px;background:#7d1d2c;color:#fff;font-size:.75rem;font-weight:600;padding:4px 10px;border-radius:4px 0 0 4px;box-shadow:0 2px 4px rgba(0,0,0,.2);z-index:2}
@@ -328,13 +331,32 @@ const save = () => { try { localStorage.setItem("ao-cart", JSON.stringify(cart))
 { const ps = SHOP.books.map(b=>b.price), lo = Math.min(...ps), same = ps.every(p=>p===lo);
   $("#heroPrice").innerHTML = `<b>${same ? "" : "from "}${money(lo)}</b><span>ஒரு புத்தகம் · per book</span><span>+ ${SHOP.shipping ? money(SHOP.shipping) + " டெலிவரி · delivery" : "இலவச டெலிவரி · free delivery"}</span>`; }
 // upcoming editions
+const ICONS = {
+  lamp: `<path d="M22 58 Q50 84 78 58 Z" fill="#7d1d2c" opacity=".9"/><path d="M22 58 Q50 84 78 58" stroke="#9a6a1c" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M74 60 L86 54" stroke="#9a6a1c" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 78 L36 86 H64 L62 78" stroke="#9a6a1c" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 52 C40 40 46 30 50 16 C54 30 60 40 50 52 Z" fill="#f2b33d" stroke="#c9771b" stroke-width="1.6"/><path d="M50 48 C46 42 48 36 50 30 C52 36 54 42 50 48 Z" fill="#fff3c4"/>`,
+  trident: `<path d="M50 92 V24" stroke="#9a6a1c" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 28 C34 46 42 52 50 52 C58 52 66 46 66 28" stroke="#9a6a1c" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 28 L30 20 M34 28 L38 20 M66 28 L62 20 M66 28 L70 20 M50 24 L46 14 L50 8 L54 14 Z" stroke="#9a6a1c" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 66 A22 22 0 0 0 72 66 A22 11 0 0 1 28 66 Z" fill="#7d1d2c"/><circle cx="50" cy="64" r="3.5" fill="#7d1d2c"/><path d="M42 40 H58 M42 44 H58 M42 48 H58" stroke="#c9771b" stroke-width="1.6"/>`,
+  book: `<path d="M50 30 C40 24 26 24 16 28 V78 C26 74 40 74 50 80 C60 74 74 74 84 78 V28 C74 24 60 24 50 30 Z" fill="#fffaf0" stroke="#9a6a1c" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 30 V80" stroke="#9a6a1c" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 40 H42 M24 48 H42 M24 56 H40 M58 40 H76 M58 48 H76 M58 56 H72" stroke="#7d1d2c" stroke-width="2" stroke-linecap="round"/><path d="M70 10 L72 16 L78 18 L72 20 L70 26 L68 20 L62 18 L68 16 Z" fill="#e0a530"/>`,
+  palm: `<g transform="rotate(-12 50 50)"><rect x="12" y="34" width="76" height="12" rx="6" fill="#f3dfae" stroke="#9a6a1c" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="12" y="50" width="76" height="12" rx="6" fill="#efd59a" stroke="#9a6a1c" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="12" y="66" width="76" height="12" rx="6" fill="#e8ca88" stroke="#9a6a1c" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="40" r="2" fill="#7d1d2c"/><circle cx="30" cy="56" r="2" fill="#7d1d2c"/><circle cx="30" cy="72" r="2" fill="#7d1d2c"/><path d="M38 40 H80 M38 56 H78 M38 72 H76" stroke="#7d1d2c" stroke-width="1.4" stroke-dasharray="3 3"/><path d="M30 30 V82" stroke="#9a6a1c" stroke-width="1.6"/></g>`,
+  sound: `<path d="M12 16 H56 Q64 16 64 24 V46 Q64 54 56 54 H30 L20 64 V54 H12 Q6 54 6 46 V24 Q6 16 12 16 Z" fill="#fffaf0" stroke="#9a6a1c" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="35" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#7d1d2c" font-family="Noto Serif Tamil,serif">அ</text><path d="M48 52 H88 Q94 52 94 58 V78 Q94 84 88 84 H82 V94 L72 84 H54 Q48 84 48 78 Z" fill="#7d1d2c"/><text x="71" y="77" text-anchor="middle" font-size="22" font-weight="700" fill="#fff" font-family="Georgia,serif">A</text>`,
+  moon: `<circle cx="50" cy="36" r="22" fill="#fff3c4" stroke="#d9a432" stroke-width="2"/><circle cx="50" cy="36" r="28" stroke="#e0b35a" stroke-width="1" fill="none" stroke-dasharray="2 4"/><path d="M50 88 C42 80 40 70 50 60 C60 70 58 80 50 88 Z" fill="#e88aa0" stroke="#7d1d2c" stroke-width="1.6"/><path d="M50 88 C36 86 28 76 30 68 C40 70 46 78 50 88 Z M50 88 C64 86 72 76 70 68 C60 70 54 78 50 88 Z" fill="#f2a7b8" stroke="#7d1d2c" stroke-width="1.6"/><path d="M20 90 H80" stroke="#9a6a1c" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+  ship: `<path d="M14 64 H86 L76 80 H24 Z" fill="#7d1d2c"/><path d="M14 64 H86" stroke="#9a6a1c" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 64 V14" stroke="#9a6a1c" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 18 C66 26 68 46 50 58 Z" fill="#f3dfae" stroke="#9a6a1c" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 18 C36 28 34 46 50 58" stroke="#9a6a1c" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 14 L62 10 L50 6" fill="#e0a530" stroke="#9a6a1c" stroke-width="1.4"/><path d="M84 66 Q92 60 90 52" stroke="#9a6a1c" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 88 Q18 82 28 88 T48 88 T68 88 T92 88" stroke="#2f6f8f" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
+  bells: `<path d="M12 36 Q50 62 88 36" stroke="#9a6a1c" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><path d="M12 36 Q50 54 88 36" stroke="#7d1d2c" stroke-width="2" fill="none"/><g transform="translate(20 52)"><path d="M0 -9 V-5" stroke="#9a6a1c" stroke-width="1.6"/><circle r="7" fill="#e0a530" stroke="#9a6a1c" stroke-width="1.6"/><circle cx="-2" cy="-2" r="2" fill="#fff3c4"/><path d="M-3 3 H3" stroke="#7a4f10" stroke-width="1.6" stroke-linecap="round"/></g><g transform="translate(34 60)"><path d="M0 -9 V-5" stroke="#9a6a1c" stroke-width="1.6"/><circle r="7" fill="#e0a530" stroke="#9a6a1c" stroke-width="1.6"/><circle cx="-2" cy="-2" r="2" fill="#fff3c4"/><path d="M-3 3 H3" stroke="#7a4f10" stroke-width="1.6" stroke-linecap="round"/></g><g transform="translate(50 63)"><path d="M0 -9 V-5" stroke="#9a6a1c" stroke-width="1.6"/><circle r="7" fill="#e0a530" stroke="#9a6a1c" stroke-width="1.6"/><circle cx="-2" cy="-2" r="2" fill="#fff3c4"/><path d="M-3 3 H3" stroke="#7a4f10" stroke-width="1.6" stroke-linecap="round"/></g><g transform="translate(66 60)"><path d="M0 -9 V-5" stroke="#9a6a1c" stroke-width="1.6"/><circle r="7" fill="#e0a530" stroke="#9a6a1c" stroke-width="1.6"/><circle cx="-2" cy="-2" r="2" fill="#fff3c4"/><path d="M-3 3 H3" stroke="#7a4f10" stroke-width="1.6" stroke-linecap="round"/></g><g transform="translate(80 52)"><path d="M0 -9 V-5" stroke="#9a6a1c" stroke-width="1.6"/><circle r="7" fill="#e0a530" stroke="#9a6a1c" stroke-width="1.6"/><circle cx="-2" cy="-2" r="2" fill="#fff3c4"/><path d="M-3 3 H3" stroke="#7a4f10" stroke-width="1.6" stroke-linecap="round"/></g>`,
+  yali: `<path d="M20 92 H84" stroke="#9a6a1c" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30 92 V70 Q30 58 38 52" stroke="#9a6a1c" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M62 92 V76" stroke="#9a6a1c" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M38 52 Q34 36 44 26 Q54 16 66 20 Q76 23 78 32 Q86 36 84 44 Q82 50 76 50 Q80 58 78 66 Q76 76 68 78 Q60 80 58 72 Q57 66 63 66 Q67 66 66 70" fill="#f3dfae" stroke="#9a6a1c" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M76 50 Q70 54 64 50 Q62 56 56 54" stroke="#7d1d2c" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M66 51 L65 55 M71 51 L70 55" stroke="#7d1d2c" stroke-width="1.6"/>
+<circle cx="62" cy="32" r="6" fill="#fff" stroke="#7d1d2c" stroke-width="2"/><circle cx="64" cy="32" r="3" fill="#7d1d2c"/>
+<path d="M52 24 Q48 10 58 6 Q56 14 60 20" fill="#7d1d2c"/>
+<path d="M44 28 Q32 24 34 14 Q40 20 46 22 M40 38 Q26 38 26 28 Q32 32 40 32 M38 50 Q24 52 22 42 Q28 46 38 44" stroke="#7d1d2c" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M50 60 Q46 70 48 80" stroke="#9a6a1c" stroke-width="1.6" fill="none"/>`
+};
 $("#upcList").innerHTML = SHOP.upcoming.map(u => {
   const msg = encodeURIComponent(`🙏 ${SHOP.name}: please tell me when "${u.en}" is released.`);
   const href = /^\d{10,15}$/.test(SHOP.whatsapp) ? `https://wa.me/${SHOP.whatsapp}?text=${msg}` : (SHOP.email ? `mailto:${SHOP.email}?subject=${msg}` : "#");
   return `<article class="frame">
     <span class="soon">விரைவில் · Coming soon</span>
     <div class="art">${u.img ? `<img src="${u.img}" alt="${u.en} cover" loading="lazy">`
-      : `<span class="orn o1">❀</span><span class="orn o2">❀</span><span class="orn o3">❀</span><span class="orn o4">❀</span><span class="mk">${u.mark || ""}</span>`}</div>
+      : `<span class="orn o1">❀</span><span class="orn o2">❀</span><span class="orn o3">❀</span><span class="orn o4">❀</span>${u.icon && ICONS[u.icon] ? `<svg class="emb" viewBox="0 0 100 100" aria-hidden="true">${ICONS[u.icon]}</svg><span class="mk sm">${u.mark || ""}</span>` : `<span class="mk">${u.mark || ""}</span>`}`}</div>
     <div class="t"><h3>${u.title}<span class="en">${u.en}</span></h3>
       ${u.note ? `<div class="note">${u.note}</div>` : ""}
       ${u.list ? `<ul>${u.list.map(x=>`<li>${x}</li>`).join("")}</ul>` : ""}
