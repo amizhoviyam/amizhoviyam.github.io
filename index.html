@@ -234,6 +234,8 @@ footer a{color:inherit}
 .hero .cta + .hero-price{display:flex;width:fit-content;margin-top:16px}
 .qty{flex-wrap:wrap}
 .qty .add{flex:1 1 100%;width:auto;height:auto;min-height:44px;padding:8px 10px;font-size:1rem;font-weight:700;background:var(--maroon);color:#fff;border:0;white-space:nowrap}
+.goorder{display:block;margin-top:10px;text-align:center;color:var(--green);font-weight:600;font-size:.9rem;text-decoration:underline;text-underline-offset:3px}
+.goorder:hover{color:var(--maroon)}
 </style>
 </head>
 <body>
@@ -436,6 +438,7 @@ const card = b => `
         <button type="button" data-inc="${b.id}" aria-label="more">+</button>
         <button type="button" class="add" data-add="${b.id}">🛒 கூடையில் சேர் · Add to Cart</button>
       </div>
+      <a class="goorder" href="#order">Place Order and fill address →</a>
     </div>
   </article>`;
 $("#bookList").innerHTML = Object.entries(SHOP.series).map(([key, s]) => {
