@@ -226,6 +226,7 @@ dialog .x{position:absolute;top:8px;right:8px;background:#fff;border:0;border-ra
 .aboutnav{color:var(--muted);font-weight:600;text-decoration:none;font-size:.9rem}
 @media (max-width:560px){.aboutnav{display:none}}
 footer a{color:inherit}
+.send.off{opacity:.55}
 </style>
 </head>
 <body>
@@ -342,7 +343,7 @@ footer a{color:inherit}
       </div>
       <label for="addr">முகவரி · Address *</label><textarea id="addr" rows="3" required autocomplete="street-address"></textarea>
       <label for="notes">குறிப்பு · Notes (optional)</label><input id="notes" placeholder="Gift message, preferred delivery time…">
-      <button class="send" id="sendBtn" type="submit" disabled>WhatsApp-ல் ஆர்டர் அனுப்பு · Send order</button>
+      <button class="send" id="sendBtn" type="submit">WhatsApp-ல் ஆர்டர் அனுப்பு · Send order</button>
       <p class="note">உங்கள் ஆர்டர் WhatsApp செய்தியாகத் திறக்கும் — அனுப்பு அழுத்தினால் போதும். Your order opens as a WhatsApp message; just press send. We'll confirm and share payment details.</p>
       <div class="done" id="done"><p><b>நன்றி! Thank you!</b></p><p id="upiLine"></p></div>
     </form>
@@ -478,7 +479,7 @@ function render() {
     + `<div class="line"><span>டெலிவரி · Delivery${SHOP.freeShippingFrom && t.ship ? `<br><small>Free above ${money(SHOP.freeShippingFrom)}</small>` : ""}</span><b>${t.ship ? money(t.ship) : "இலவசம் · Free"}</b></div>
        <div class="line total"><span>மொத்தம் · Total</span><span>${money(t.total)}</span></div>`
     : `<div class="empty">இன்னும் புத்தகம் சேர்க்கவில்லை.<br>No books added yet — <a href="#books">choose a book</a>.</div>`;
-  $("#sendBtn").disabled = !list.length;
+  $("#sendBtn").classList.toggle("off", !list.length);
 }
 function toast(msg){ const el=$("#toast"); el.textContent=msg; el.classList.add("show"); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove("show"),1600); }
 
@@ -488,6 +489,7 @@ if (!hasWA && SHOP.email) $("#sendBtn").textContent = "மின்னஞ்ச�
 
 $("#form").addEventListener("submit", e => {
   e.preventDefault();
+  if (!items().length) { location.hash = "#books"; toast("முதலில் புத்தகம் சேர்க்கவும் · Add a book first"); return; }
   const f = id => $("#"+id).value.trim();
   for (const id of ["name","phone","pin","addr"]) if (!f(id)) { $("#"+id).focus(); toast("தயவுசெய்து நிரப்பவும் · Please fill this"); return; }
   const t = totals();
@@ -499,11 +501,17 @@ $("#form").addEventListener("submit", e => {
     `Name: ${f("name")}`, `Phone: ${f("phone")}`, `Address: ${f("addr")}`, `PIN: ${f("pin")}`,
     f("notes") ? `Notes: ${f("notes")}` : ""
   ].filter(Boolean).join("\n");
-  if (hasWA) window.open(`https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
+  let sendLink = "";
+  if (hasWA) {
+    sendLink = `https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(msg)}`;
+    const w = window.open(sendLink, "_blank");
+    if (!w) location.href = sendLink;   // popup blocked / in-app browser: open in the same tab
+  }
   else if (SHOP.email) location.href = `mailto:${SHOP.email}?subject=${encodeURIComponent(SHOP.name + " book order")}&body=${encodeURIComponent(msg)}`;
   else { toast("Shop WhatsApp number not set yet"); return; }
   const upiLink = `upi://pay?pa=${encodeURIComponent(SHOP.upi)}&pn=${encodeURIComponent(SHOP.name)}&am=${t.total}&cu=INR&tn=${encodeURIComponent(SHOP.name + " book order")}`;
-  $("#upiLine").innerHTML = SHOP.upi ? `பணம் செலுத்த UPI · Pay by UPI: <b>${SHOP.upi}</b> — <b>${money(t.total)}</b><br><a class="send" style="display:inline-block;width:auto;padding:10px 22px;text-decoration:none;margin-top:10px" href="${upiLink}">UPI ஆப்பில் செலுத்து · Pay with UPI app</a><br><small>GPay / PhonePe / Paytm. On a computer, pay to the UPI ID above from your phone.</small>` : "We'll reply soon with payment details.";
+  const waBtn = sendLink ? `<a class="send" style="display:inline-block;width:auto;padding:10px 22px;text-decoration:none;margin:4px 0 12px" href="${sendLink}" target="_blank" rel="noopener">WhatsApp திறக்கவில்லையா? இங்கே அழுத்தவும் · WhatsApp didn't open? Tap here</a><br>` : "";
+  $("#upiLine").innerHTML = waBtn + (SHOP.upi ? `பணம் செலுத்த UPI · Pay by UPI: <b>${SHOP.upi}</b> — <b>${money(t.total)}</b><br><a class="send" style="display:inline-block;width:auto;padding:10px 22px;text-decoration:none;margin-top:10px" href="${upiLink}">UPI ஆப்பில் செலுத்து · Pay with UPI app</a><br><small>GPay / PhonePe / Paytm. On a computer, pay to the UPI ID above from your phone.</small>` : "We'll reply soon with payment details.");
   $("#done").classList.add("show");
 });
 
