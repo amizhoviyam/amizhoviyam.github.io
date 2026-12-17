@@ -240,12 +240,15 @@ footer a{color:inherit}
 .qty .add{flex:1 1 100%;width:auto;height:auto;min-height:44px;padding:8px 10px;font-size:1rem;font-weight:700;background:var(--maroon);color:#fff;border:0;white-space:nowrap}
 .goorder{display:block;margin-top:10px;text-align:center;color:var(--green);font-weight:600;font-size:.9rem;text-decoration:underline;text-underline-offset:3px}
 .goorder:hover{color:var(--maroon)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .logo{width:56px;height:56px;flex:none;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+@media (max-width:640px){.upnav{display:none}.brand{font-size:.98rem;gap:8px;line-height:1.15}.brand .logo{width:44px;height:44px}.cartbtn{flex:none;padding:8px 12px;margin-left:auto}}
 </style>
 </head>
 <body>
 
 <header class="top"><div class="wrap">
-  <a class="brand" href="#">AmizhOviyam<small>Illustrated Editions</small></a>
+  <a class="brand" href="#"><img class="logo" src="images/icon-128.png" alt="AmizhOviyam logo" width="56" height="56"><span>AmizhOviyam – அமிழோவியம்<small>Illustrated Editions</small></span></a>
   <a href="#upcoming" class="upnav">விரைவில் · Upcoming</a>
   <a href="#about" class="aboutnav">எங்களைப் பற்றி · About</a>
   <a class="cartbtn" href="#order">🛒 Cart <span class="n" id="cartCount">0</span></a>
@@ -320,7 +323,7 @@ footer a{color:inherit}
 </div></section>
 
 <section id="about" class="about"><div class="wrap">
-  <div class="sec-h"><div class="orn">✦ ✦ ✦</div><h2>அமிழ்ஓவியம் பற்றி<span class="en">About AmizhOviyam</span></h2></div>
+  <div class="sec-h"><div class="orn">✦ ✦ ✦</div><h2>அமிழோவியம் பற்றி<span class="en">About AmizhOviyam</span></h2></div>
   <div class="card">
     <div class="about-grid">
       <div class="en-story" lang="en">
@@ -331,7 +334,7 @@ footer a{color:inherit}
       </div>
       <div class="ta-story">
         <span class="lbl">தமிழில்</span>
-        <p>என் குழந்தைகளுக்காக உருவாக்கிய ஓவியப் பதிப்பே அமிழ்ஓவியம். ஆண்டாளின் பாடல்கள் குழந்தைகள் முதல் பெரியவர்கள் வரை, ஒவ்வொரு தலைமுறையின் நினைவிலும் நிலைக்க வேண்டிய பொக்கிஷம். அவள் கற்றுத்தந்த அறம், ஒழுக்கம், பொருள் நிறைந்த வாழ்க்கை ஆகியவற்றை, ஓவியங்கள் வழியாக இன்றைய குடும்பங்களிடமும் நாளைய தலைமுறையிடமும் கொண்டு சேர்ப்பதே எங்கள் நோக்கம்.</p>
+        <p>என் குழந்தைகளுக்காக உருவாக்கிய ஓவியப் பதிப்பே அமிழோவியம். ஆண்டாளின் பாடல்கள் குழந்தைகள் முதல் பெரியவர்கள் வரை, ஒவ்வொரு தலைமுறையின் நினைவிலும் நிலைக்க வேண்டிய பொக்கிஷம். அவள் கற்றுத்தந்த அறம், ஒழுக்கம், பொருள் நிறைந்த வாழ்க்கை ஆகியவற்றை, ஓவியங்கள் வழியாக இன்றைய குடும்பங்களிடமும் நாளைய தலைமுறையிடமும் கொண்டு சேர்ப்பதே எங்கள் நோக்கம்.</p>
       </div>
     </div>
     <p class="motto" lang="en">Rooted in heritage.<span>✦</span>Illustrated with love.<span>✦</span>Made for every generation.</p>
