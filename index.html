@@ -24,10 +24,11 @@ const SHOP = {
   currency: "₹",
   shipping: 50,                 // delivery charge per order (0 = free)
   freeShippingFrom: 0,          // free delivery when the order total reaches this (0 = never)
+  // soldOut: true  → shows a SOLD OUT ribbon and greys out Add to Cart (set to false when back in stock)
   books: [
-    { id: "b1", title: "திருப்பாவை — முதல் பத்து", series: "thiruppavai", en: "Thiruppavai — Illustrated Edition · Songs 1–10",  price: 830, img: "images/cover-1-10.jpg" },
-    { id: "b2", title: "திருப்பாவை — இரண்டாம் பத்து", series: "thiruppavai", en: "Thiruppavai — Illustrated Edition · Songs 11–20", price: 830, img: "images/cover-11-20.jpg" },
-    { id: "b3", title: "திருப்பாவை — மூன்றாம் பத்து", series: "thiruppavai", en: "Thiruppavai — Illustrated Edition · Songs 21–30", price: 830, img: "images/cover-21-30.jpg" },
+    { id: "b1", title: "திருப்பாவை — முதல் பத்து", series: "thiruppavai", en: "Thiruppavai — Illustrated Edition · Songs 1–10",  price: 830, img: "images/cover-1-10.jpg", soldOut: true },
+    { id: "b2", title: "திருப்பாவை — இரண்டாம் பத்து", series: "thiruppavai", en: "Thiruppavai — Illustrated Edition · Songs 11–20", price: 830, img: "images/cover-11-20.jpg", soldOut: true },
+    { id: "b3", title: "திருப்பாவை — மூன்றாம் பத்து", series: "thiruppavai", en: "Thiruppavai — Illustrated Edition · Songs 21–30", price: 830, img: "images/cover-21-30.jpg", soldOut: true },
   ],
   series: {                     // one entry per booklet series; add new ones here
     thiruppavai: { title: "திருப்பாவை", en: "Thiruppavai — Illustrated Edition" },
@@ -243,6 +244,17 @@ footer a{color:inherit}
 .brand{display:flex;align-items:center;gap:10px}
 .brand .logo{width:56px;height:56px;flex:none;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.18)}
 @media (max-width:640px){.upnav{display:none}.brand{font-size:.98rem;gap:8px;line-height:1.15}.brand .logo{width:44px;height:44px}.cartbtn{flex:none;padding:8px 12px;margin-left:auto}}
+.cover{position:relative;overflow:hidden}
+.sold-ribbon{position:absolute;z-index:2;top:34px;right:-58px;width:240px;transform:rotate(40deg);background:#b3261e;color:#fff;text-align:center;font-weight:800;font-size:1.05rem;letter-spacing:.12em;padding:8px 0;border-top:2px solid #fff;border-bottom:2px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.3);pointer-events:none}
+.book.soldout .cover img{filter:grayscale(.55) brightness(.9)}
+.book.soldout .qty button,.book.soldout .qty .add{background:#c9c4bd;color:#6f6a64;border-color:#c9c4bd;cursor:not-allowed;opacity:1}
+.book.soldout .qty output{color:#9a948d}
+.book.soldout .price{color:#9a948d;text-decoration:line-through}
+.soldnote{margin:10px 0 0;text-align:center;color:#b3261e;font-weight:700;font-size:.9rem}
+.sold-banner{background:#b3261e;color:#fff;text-align:center;padding:10px 16px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;align-items:baseline}
+.sold-banner b{font-size:1.05rem;letter-spacing:.04em}
+.sold-banner span{font-size:.9rem;opacity:.95}
+.sold-banner[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -253,6 +265,7 @@ footer a{color:inherit}
   <a href="#about" class="aboutnav">எங்களைப் பற்றி · About</a>
   <a class="cartbtn" href="#order">🛒 Cart <span class="n" id="cartCount">0</span></a>
 </div></header>
+<div id="soldBanner" class="sold-banner" hidden role="status"><b>விற்றுத் தீர்ந்தது! · SOLD OUT</b><span>அனைத்துப் புத்தகங்களும் விற்றுத் தீர்ந்தன — உங்கள் அன்புக்கு நன்றி! · All books are sold out — thank you for the wonderful response!</span></div>
 
 <main>
 <div class="wrap hero">
@@ -434,20 +447,22 @@ $("#upcList").innerHTML = SHOP.upcoming.map(u => {
 
 // book cards
 const card = b => `
-  <article class="book">
-    <img src="${b.img}" alt="${b.en} cover" data-zoom="${b.img}" loading="lazy">
+  <article class="book${b.soldOut ? " soldout" : ""}">
+    <div class="cover">${b.soldOut ? `<span class="sold-ribbon">SOLD OUT</span>` : ""}<img src="${b.img}" alt="${b.en} cover" data-zoom="${b.img}" loading="lazy"></div>
     <div class="b">
       <h3>${b.title}<span class="en">${b.en}</span></h3>
       <div class="price">${money(b.price)}</div>
       <div class="qty">
-        <button type="button" data-dec="${b.id}" aria-label="less">−</button>
+        <button type="button" data-dec="${b.id}" aria-label="less"${b.soldOut ? " disabled" : ""}>−</button>
         <output id="q-${b.id}">1</output>
-        <button type="button" data-inc="${b.id}" aria-label="more">+</button>
-        <button type="button" class="add" data-add="${b.id}">🛒 கூடையில் சேர் · Add to Cart</button>
+        <button type="button" data-inc="${b.id}" aria-label="more"${b.soldOut ? " disabled" : ""}>+</button>
+        <button type="button" class="add" data-add="${b.id}"${b.soldOut ? ` disabled aria-disabled="true"` : ""}>🛒 கூடையில் சேர் · Add to Cart</button>
       </div>
-      <a class="goorder" href="#order">Place Order and fill address →</a>
+      ${b.soldOut ? `<p class="soldnote">விற்றுத் தீர்ந்தது · Sold out</p>` : `<a class="goorder" href="#order">Place Order and fill address →</a>`}
     </div>
   </article>`;
+SHOP.books.forEach(b => { if (b.soldOut) delete cart[b.id]; });
+if (SHOP.books.every(b => b.soldOut)) $("#soldBanner").hidden = false;
 $("#bookList").innerHTML = Object.entries(SHOP.series).map(([key, s]) => {
   const list = SHOP.books.filter(b => b.series === key);
   return list.length ? `<div class="series"><h3 class="series-h">${s.title}<span class="en">${s.en}</span></h3><div class="books">${list.map(card).join("")}</div></div>` : "";
@@ -465,6 +480,7 @@ document.addEventListener("click", e => {
   if (!t) return;
   if (t.dataset.inc) { pick[t.dataset.inc]++; $("#q-"+t.dataset.inc).value = pick[t.dataset.inc]; }
   else if (t.dataset.dec) { pick[t.dataset.dec] = Math.max(1, pick[t.dataset.dec]-1); $("#q-"+t.dataset.dec).value = pick[t.dataset.dec]; }
+  else if (t.dataset.add && SHOP.books.find(b => b.id === t.dataset.add)?.soldOut) { toast("விற்றுத் தீர்ந்தது · Sold out"); }
   else if (t.dataset.add) { cart[t.dataset.add] = (cart[t.dataset.add]||0) + pick[t.dataset.add]; toast("சேர்க்கப்பட்டது · Added"); render(); }
   else if (t.id === "addSet") { cart.set = (cart.set||0) + 1; toast("தொகுப்பு சேர்க்கப்பட்டது · Set added"); render(); }
   else if (t.dataset.rm) { delete cart[t.dataset.rm]; render(); }
