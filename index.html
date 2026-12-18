@@ -300,6 +300,21 @@ footer a{color:inherit}
 .set .restock{display:inline-block;background:#f3c969;color:#5a1420;font-weight:800;font-size:.78rem;letter-spacing:.04em;padding:4px 12px;border-radius:999px;margin-bottom:8px}
 .mz-tobuy{text-align:center;margin:8px 0 0}
 .mz-tobuy .cta{display:inline-block;background:var(--green);color:#fff;padding:10px 22px;border-radius:999px;text-decoration:none;font-weight:700}
+.setwrap{grid-template-columns:1fr;max-width:980px;margin:0 auto}
+.setcard{flex-direction:row;border:2px solid var(--gold)}
+.setcard .setcovers{flex:0 0 50%;position:relative;min-height:360px;background:radial-gradient(circle at 50% 45%,#fff7e6,#f1e3c8)}
+.setcard .setcovers img{position:absolute;width:46%;aspect-ratio:1;object-fit:cover;top:50%;left:50%;border-radius:8px;box-shadow:0 10px 24px rgba(40,20,10,.3);border:3px solid #fff}
+.setcard .setcovers .c0{transform:translate(-92%,-50%) rotate(-9deg)}
+.setcard .setcovers .c2{transform:translate(-8%,-50%) rotate(9deg)}
+.setcard .setcovers .c1{transform:translate(-50%,-56%);z-index:1}
+.setcard .b{justify-content:center;padding:26px 30px;gap:10px}
+.setcard .restock{align-self:flex-start;background:#f3c969;color:#5a1420;font-weight:800;font-size:.78rem;padding:4px 12px;border-radius:999px}
+.setcard h3{font-size:1.4rem}
+.setlist{margin:0;padding-left:18px;color:var(--muted);font-size:.92rem;display:grid;gap:2px}
+.setcard .price{font-size:1.9rem}
+.setcard .price s{font-size:.6em;color:var(--muted);margin-right:6px}
+.setcard .add{flex:none;width:100%;min-height:46px;border:0;border-radius:10px;background:var(--maroon);color:#fff;font:inherit;font-weight:700;font-size:1rem;cursor:pointer}
+@media (max-width:700px){.setcard{flex-direction:column}.setcard .setcovers{min-height:260px}.setcard .b{padding:18px}}
 </style>
 </head>
 <body>
@@ -567,15 +582,32 @@ const card = b => `
     </div>
   </article>`;
 SHOP.books.forEach(b => { if (b.soldOut) delete cart[b.id]; });
+// one banner for the whole 3-book set (when setPrice is on); single books are then not sold separately
+const setCard = list => {
+  const full = list.reduce((s,b)=>s+b.price,0);
+  return `<article class="book setcard">
+    <div class="cover setcovers">${list.map((b,i) => `<img src="${b.img}" alt="${b.en} cover" data-zoom="${b.img}" class="c${i}" loading="lazy">`).join("")}
+      <span class="pack-badge">3 புத்தகங்கள் · 30 பாடல்கள்</span></div>
+    <div class="b">
+      <span class="restock">மறுபதிப்பு · Restock edition · சிறப்பு விலை · Offer price</span>
+      <h3>திருப்பாவை — மூன்று புத்தகங்களும் சேர்த்து<span class="en">Complete set of 3 books — all 30 songs</span></h3>
+      <ul class="setlist">${list.map(b => `<li>${b.title.split("—").pop().trim()} · ${b.en.split("·").pop().trim()}</li>`).join("")}</ul>
+      <div class="price">${full > SHOP.setPrice ? `<s>${money(full)}</s> ` : ""}${money(SHOP.setPrice)}</div>
+      <button type="button" class="add" id="addSet">🛒 தொகுப்பைச் சேர் · Add set to Cart</button>
+      <a class="goorder" href="#order">Place Order and fill address →</a>
+    </div>
+  </article>`;
+};
 const seriesHtml = ([key, s]) => {
   const list = SHOP.books.filter(b => b.series === key);
+  if (key === "thiruppavai" && SHOP.setPrice > 0 && list.length) return `<div class="series"><h3 class="series-h">${s.title}<span class="en">${s.en}</span></h3><div class="books setwrap">${setCard(list)}</div></div>`;
   return list.length ? `<div class="series"><h3 class="series-h">${s.title}<span class="en">${s.en}</span></h3><div class="books">${list.map(card).join("")}</div></div>` : "";
 };
 $("#bookList").innerHTML = Object.entries(SHOP.series).filter(([,s]) => !s.target).map(seriesHtml).join("");
 Object.entries(SHOP.series).filter(([,s]) => s.target && $("#"+s.target)).forEach(e => $("#"+e[1].target).innerHTML = seriesHtml(e));
 
-if (SHOP.setPrice > 0) {
-  $("#setOffer").hidden = false;
+if (SHOP.setPrice > 0) SHOP.books.filter(b => b.series === "thiruppavai").forEach(b => delete cart[b.id]);   // sold only as the set
+if (false) {
   const full = SHOP.books.filter(b => b.series === "thiruppavai").reduce((s,b)=>s+b.price,0);
   $("#setPrice").innerHTML = (full > SHOP.setPrice ? `<s style="opacity:.7;font-size:.8em">${money(full)}</s> ` : "") + money(SHOP.setPrice);
 }
