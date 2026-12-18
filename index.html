@@ -29,12 +29,15 @@ const SHOP = {
     { id: "b1", title: "திருப்பாவை — முதல் பத்து", series: "thiruppavai", en: "Thiruppavai — Illustrated Edition · Songs 1–10",  price: 830, img: "images/cover-1-10.jpg", soldOut: true },
     { id: "b2", title: "திருப்பாவை — இரண்டாம் பத்து", series: "thiruppavai", en: "Thiruppavai — Illustrated Edition · Songs 11–20", price: 830, img: "images/cover-11-20.jpg", soldOut: true },
     { id: "b3", title: "திருப்பாவை — மூன்றாம் பத்து", series: "thiruppavai", en: "Thiruppavai — Illustrated Edition · Songs 21–30", price: 830, img: "images/cover-21-30.jpg", soldOut: true },
+    { id: "s1", title: "மார்கழி Spiritual Take Aways — பாடல்கள் 1–10", series: "margazhi", en: "60 stickers · Songs 1–10", price: 349, img: "images/ta-pack.jpg", badge: "பாடல் 1–10 · 60 stickers" },
+    { id: "s2", title: "மார்கழி Spiritual Take Aways — பாடல்கள் 11–20", series: "margazhi", en: "60 stickers · Songs 11–20", price: 349, img: "images/ta-pack.jpg", badge: "பாடல் 11–20 · 60 stickers" },
+    { id: "s3", title: "மார்கழி Spiritual Take Aways — பாடல்கள் 21–30", series: "margazhi", en: "60 stickers · Songs 21–30", price: 349, img: "images/ta-pack.jpg", badge: "பாடல் 21–30 · 60 stickers" },
   ],
   series: {                     // one entry per booklet series; add new ones here
     thiruppavai: { title: "திருப்பாவை", en: "Thiruppavai — Illustrated Edition" },
+    margazhi: { title: "மார்கழி Spiritual Take Aways", en: "Sticker packs · 60 stickers each · 180 in all", target: "packList" },  // shown in its own section
   },
   upcoming: [                   // "Upcoming Illustrated Editions" — add img: "images/xxx.jpg" when a cover is ready
-    { icon: "lamp", mark: "நெ", title: "திருப்பாவை வாழ்க்கை நெறிகள்", en: "Thiruppavai Life Rules", note: "Separate set · Spiritual Take Away stickers" },
     { icon: "trident", mark: "ந", title: "திருவாசகம் — நமச்சிவாய வாழ்க", en: "Thiruvasagam — Namachivaya Vazhga", note: "Selected lines" },
     { icon: "book", mark: "Aa", title: "சிறுகதைகள் (ஆங்கிலம்)", en: "Short Stories in English", list: ["Schools in 2050", "The Two Wolves", "A Grain of Sand"] },
     { icon: "palm", mark: "எ", title: "எட்டுத்தொகை", en: "Ettuthogai Poems" },
@@ -256,6 +259,33 @@ footer a{color:inherit}
 .sold-banner b{font-size:1.05rem;letter-spacing:.04em}
 .sold-banner span{font-size:.9rem;opacity:.95}
 .sold-banner[hidden]{display:none}
+.sold-banner a{color:#fff;font-weight:700;font-size:.9rem;text-decoration:underline;text-underline-offset:3px}
+.pack-badge{position:absolute;z-index:2;left:12px;bottom:12px;background:var(--maroon);color:#fff;font-weight:700;font-size:.85rem;padding:6px 12px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.mz{background:linear-gradient(#fbf5e9,#f4ecdc)}
+.mz-intro{max-width:760px;margin:0 auto;text-align:center;color:var(--muted);font-size:1.02rem;line-height:1.75}
+.mz-quote{text-align:center;font-family:"Noto Serif Tamil",serif;color:var(--maroon);font-size:1.25rem;margin:14px 0 34px}
+.mz-story{display:grid;grid-template-columns:1fr 1.1fr;gap:36px;align-items:center;border-radius:24px;padding:34px;margin-bottom:28px;box-shadow:var(--shadow)}
+.mz-story.green{background:#dcefe1}.mz-story.blue{background:#d9e6f3}.mz-story.sky{background:#e4eaf8}
+.mz-story.flip .mz-sheets{order:2}
+.mz-sheets{position:relative;height:420px}
+.mz-sheets button{position:absolute;top:0;width:58%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:10px;overflow:hidden;box-shadow:0 10px 24px rgba(40,30,20,.22);transition:transform .25s}
+.mz-sheets img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover}
+.mz-sheets .s1{left:4%;transform:rotate(-5deg)}
+.mz-sheets .s2{right:4%;top:24px;transform:rotate(5deg)}
+.mz-sheets button:hover{transform:rotate(0) scale(1.03);z-index:3}
+.mz-num{font:700 .8rem/1 system-ui,sans-serif;letter-spacing:.14em;color:var(--maroon);text-transform:uppercase;opacity:.8}
+.mz-text h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:2rem;color:#2c3b2f;margin:8px 0 4px;line-height:1.15}
+.mz-sub{margin:0 0 14px;color:var(--muted);font-style:italic}
+.mz-verse{font-family:"Noto Serif Tamil",serif;color:var(--maroon);font-size:1.08rem;line-height:1.7;border-left:3px solid var(--gold);padding-left:14px;margin:0 0 14px}
+.mz-text ul{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:6px}
+.mz-text li{background:rgba(255,255,255,.6);border-radius:10px;padding:6px 12px;font-size:.95rem}
+.mz-close{margin:0;line-height:1.7}
+.mz-buy{margin-top:40px}
+.mz-buy-h{text-align:center;margin-bottom:6px}
+.mz-buy-h b{display:block;font-family:"Noto Serif Tamil",serif;color:var(--maroon);font-size:1.4rem}
+.mz-buy-h span{color:var(--muted);font-size:.95rem}
+#packList .series-h{display:none}
+@media (max-width:820px){.mz-story{grid-template-columns:1fr;padding:22px 16px;gap:20px}.mz-story.flip .mz-sheets{order:0}.mz-sheets{height:auto;aspect-ratio:1.25}.mz-text h3{font-size:1.6rem}}
 </style>
 </head>
 <body>
@@ -266,7 +296,7 @@ footer a{color:inherit}
   <a href="#about" class="aboutnav">எங்களைப் பற்றி · About</a>
   <a class="cartbtn" href="#order">🛒 Cart <span class="n" id="cartCount">0</span></a>
 </div></header>
-<div id="soldBanner" class="sold-banner" hidden role="status"><b>விற்றுத் தீர்ந்தது! · SOLD OUT</b><span>அனைத்துப் புத்தகங்களும் விற்றுத் தீர்ந்தன — உங்கள் அன்புக்கு நன்றி! · All books are sold out — thank you for the wonderful response!</span></div>
+<div id="soldBanner" class="sold-banner" hidden role="status"><b>விற்றுத் தீர்ந்தது! · SOLD OUT</b><span>திருப்பாவை புத்தகங்கள் விற்றுத் தீர்ந்தன — உங்கள் அன்புக்கு நன்றி! · Thiruppavai books are sold out — thank you!</span><a href="#margazhi">புதியது: மார்கழி ஸ்டிக்கர் தொகுப்புகள் · New: Margazhi sticker packs →</a></div>
 
 <main>
 <div class="wrap hero">
@@ -290,6 +320,59 @@ footer a{color:inherit}
   <div class="set" id="setOffer" hidden>
     <div><h3>மூன்று புத்தகங்களும் சேர்த்து<span class="en">Complete set — all 30 songs</span></h3></div>
     <div style="display:flex;align-items:center;gap:16px"><span class="price" style="color:#fff" id="setPrice"></span><button id="addSet">தொகுப்பைச் சேர் · Add set</button></div>
+  </div>
+</div></section>
+
+<section id="margazhi" class="mz"><div class="wrap">
+  <div class="sec-h"><div class="orn">✦ ✦ ✦</div><h2>மார்கழி Spiritual Take Aways<span class="en">Beyond Devotion. Beyond Poetry. A Universe of Wisdom.</span></h2></div>
+  <p class="mz-intro">We can’t truly sum up Andal’s extraordinary wisdom by simply portraying her as a young girl who longed to hold the hand of the Supreme Lord. When Andal brought together her remarkable knowledge, she discovered that everything the universe needs to flourish — from harmony and abundance to compassion and righteousness — ultimately rests in the hands of the Supreme Lord.</p>
+  <p class="mz-quote">🪷 “பாழியந் தோளுடைப் பற்பநாபன் கையில்”</p>
+
+  <article class="mz-story green">
+    <div class="mz-sheets">
+      <button data-zoom="images/ta-m3a.jpg" class="s1"><img src="images/ta-m3a.jpg" alt="மார்கழி 3 Spiritual Take Away sticker sheet" loading="lazy"></button>
+      <button data-zoom="images/ta-m3b.jpg" class="s2"><img src="images/ta-m3b.jpg" alt="மார்கழி 3 Spiritual Take Away sticker sheet" loading="lazy"></button>
+    </div>
+    <div class="mz-text">
+      <div class="mz-num">01 · மார்கழி 3</div>
+      <h3>🌾 Andal, the Agroecologist</h3>
+      <p class="mz-sub">A little girl who understood the harmony between farming and nature</p>
+      <p class="mz-verse">“ஓங்கு பெருஞ்செந்நெல் ஊடு கயலுகளப்”</p>
+      <ul><li>🌧️ Timely rainfall nourishes the earth</li><li>🌾 Paddy fields grow tall and prosperous</li><li>🐟 Fish swim joyfully between the rice stalks</li><li>🐝 Bees rest among the blossoms</li><li>🐄 Well-nourished cows give abundant milk</li></ul>
+      <p class="mz-close">Doesn’t this sound remarkably like what we study today as <b>Agroecology</b>? A world where water, soil, plants, animals and people prosper together — where abundance is shared and nature is respected.</p>
+    </div>
+  </article>
+  <article class="mz-story blue flip">
+    <div class="mz-sheets">
+      <button data-zoom="images/ta-m4a.jpg" class="s1"><img src="images/ta-m4a.jpg" alt="மார்கழி 4 Spiritual Take Away sticker sheet" loading="lazy"></button>
+      <button data-zoom="images/ta-m4b.jpg" class="s2"><img src="images/ta-m4b.jpg" alt="மார்கழி 4 Spiritual Take Away sticker sheet" loading="lazy"></button>
+    </div>
+    <div class="mz-text">
+      <div class="mz-num">02 · மார்கழி 4</div>
+      <h3>🌧️ Andal, the Environmental Thinker</h3>
+      <p class="mz-sub">The little girl who described the journey of water</p>
+      <p class="mz-verse">“ஆழியுள் புக்கு முகந்துகொடு ஆர்த்தேறி<br>ஊழி முதல்வன் உருவம்போல் மெய்கறுத்து”</p>
+      <ul><li>🌊 Clouds draw water from the vast ocean</li><li>☁️ They rise high into the sky</li><li>🌩️ Gather dark and roar with thunder</li><li>🌧️ And bring life-giving rain to the earth</li></ul>
+      <p class="mz-close">What we learned through diagrams and science lessons, Andal sang centuries ago — the <b>water cycle</b>. But she goes one step further: rain is a divine blessing that sustains the world. For Andal, nature and divinity were never separate.</p>
+    </div>
+  </article>
+  <article class="mz-story sky">
+    <div class="mz-sheets">
+      <button data-zoom="images/ta-m13a.jpg" class="s1"><img src="images/ta-m13a.jpg" alt="மார்கழி 13 Spiritual Take Away sticker sheet" loading="lazy"></button>
+      <button data-zoom="images/ta-m13b.jpg" class="s2"><img src="images/ta-m13b.jpg" alt="மார்கழி 13 Spiritual Take Away sticker sheet" loading="lazy"></button>
+    </div>
+    <div class="mz-text">
+      <div class="mz-num">03 · மார்கழி 13</div>
+      <h3>🌌 Andal, the Observer of the Cosmos</h3>
+      <p class="mz-sub">The little girl who looked up and read the sky</p>
+      <p class="mz-verse">“வெள்ளி எழுந்து வியாழம் உறங்கிற்று<br>புள்ளும் சிலம்பின காண்”</p>
+      <ul><li>✨ The movement of celestial bodies</li><li>🌅 The changing night sky</li><li>🐦 The awakening of birds</li><li>🌍 The rhythm of nature</li></ul>
+      <p class="mz-close">Venus rising, Jupiter setting, birds beginning their morning song — long before <b>astronomy</b> was in our textbooks, Andal wove it into her verses. Curiosity begins not with technology, but with observation.</p>
+    </div>
+  </article>
+  <div class="mz-buy">
+    <div class="mz-buy-h"><b>ஸ்டிக்கர் தொகுப்பை வாங்க · Get the sticker packs</b><span>Every song of Thiruppavai · 6 stickers per song · 3 packs of 60 · 180 stickers in all</span></div>
+    <div id="packList"></div>
   </div>
 </div></section>
 
@@ -431,12 +514,12 @@ $("#upcList").innerHTML = SHOP.upcoming.map(u => {
 
 // hero fan
 // hero cover carousel: tap a cover, use the arrows / dots, or swipe left-right
-{ const fan = $("#fan"), n = SHOP.books.length; let cur = 0;
-  fan.innerHTML = SHOP.books.map((b,i) => `<img src="${b.img}" alt="${b.en} cover" data-i="${i}" draggable="false">`).join("");
-  $("#fanDots").innerHTML = SHOP.books.map((b,i) => `<button aria-label="${b.en}" data-dot="${i}"></button>`).join("");
+{ const FAN = SHOP.books.filter(b => b.series === "thiruppavai"); const fan = $("#fan"), n = FAN.length; let cur = 0;
+  fan.innerHTML = FAN.map((b,i) => `<img src="${b.img}" alt="${b.en} cover" data-i="${i}" draggable="false">`).join("");
+  $("#fanDots").innerHTML = FAN.map((b,i) => `<button aria-label="${b.en}" data-dot="${i}"></button>`).join("");
   const show = i => { cur = (i + n) % n;
     fan.querySelectorAll("img").forEach(im => { const d = (+im.dataset.i - cur + n) % n; im.className = "p" + Math.min(d,2); });
-    const b = SHOP.books[cur]; $("#fanLbl").innerHTML = `${b.title.split("—").pop().trim()}<small>${b.en.split("·").pop().trim()} · ${cur+1} / ${n}</small>`;
+    const b = FAN[cur]; $("#fanLbl").innerHTML = `${b.title.split("—").pop().trim()}<small>${b.en.split("·").pop().trim()} · ${cur+1} / ${n}</small>`;
     $("#fanDots").querySelectorAll("button").forEach((d,k) => d.classList.toggle("on", k === cur)); };
   fan.addEventListener("click", e => { const im = e.target.closest("img"); if (!im || moved) return;
     const i = +im.dataset.i; i === cur ? show(cur + 1) : show(i); });
@@ -452,7 +535,7 @@ $("#upcList").innerHTML = SHOP.upcoming.map(u => {
 // book cards
 const card = b => `
   <article class="book${b.soldOut ? " soldout" : ""}">
-    <div class="cover">${b.soldOut ? `<span class="sold-ribbon">SOLD OUT</span>` : ""}<img src="${b.img}" alt="${b.en} cover" data-zoom="${b.img}" loading="lazy"></div>
+    <div class="cover">${b.badge ? `<span class="pack-badge">${b.badge}</span>` : ""}${b.soldOut ? `<span class="sold-ribbon">SOLD OUT</span>` : ""}<img src="${b.img}" alt="${b.en} cover" data-zoom="${b.img}" loading="lazy"></div>
     <div class="b">
       <h3>${b.title}<span class="en">${b.en}</span></h3>
       <div class="price">${money(b.price)}</div>
@@ -466,11 +549,13 @@ const card = b => `
     </div>
   </article>`;
 SHOP.books.forEach(b => { if (b.soldOut) delete cart[b.id]; });
-if (SHOP.books.every(b => b.soldOut)) $("#soldBanner").hidden = false;
-$("#bookList").innerHTML = Object.entries(SHOP.series).map(([key, s]) => {
+if (SHOP.books.filter(b => b.series === "thiruppavai").every(b => b.soldOut)) $("#soldBanner").hidden = false;
+const seriesHtml = ([key, s]) => {
   const list = SHOP.books.filter(b => b.series === key);
   return list.length ? `<div class="series"><h3 class="series-h">${s.title}<span class="en">${s.en}</span></h3><div class="books">${list.map(card).join("")}</div></div>` : "";
-}).join("");
+};
+$("#bookList").innerHTML = Object.entries(SHOP.series).filter(([,s]) => !s.target).map(seriesHtml).join("");
+Object.entries(SHOP.series).filter(([,s]) => s.target && $("#"+s.target)).forEach(e => $("#"+e[1].target).innerHTML = seriesHtml(e));
 
 if (SHOP.setPrice > 0) {
   $("#setOffer").hidden = false;
