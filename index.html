@@ -169,7 +169,8 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
 .ta-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:start}
 .ta-photo{padding:0;border:1px solid #c9a35b;background:none;cursor:zoom-in;display:block;width:100%}
 .ta-photo img{width:100%}
-.ta-photo + small{display:block;color:#cdb79a;margin-top:8px;font-size:.85rem}
+.ta-photos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ta-photos + small{display:block;color:#cdb79a;margin-top:8px;font-size:.85rem}
 .lessons{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .lessons li{background:#fbf3e3;color:#3a2418;border-radius:16px;padding:14px 18px;box-shadow:0 3px 0 rgba(0,0,0,.25);transform:rotate(var(--r,0deg))}
 .lessons li:nth-child(odd){--r:-1deg}.lessons li:nth-child(even){--r:1deg}
@@ -319,7 +320,10 @@ footer a{color:inherit}
   <p class="lead">Aandal didn’t write only to keep the fast, or only to worship Govindan. In every line, she teaches the art of living. So every song in this book ends with a keepsake sticker — its Spiritual Take Away.</p>
   <p class="ta">ஒவ்வொரு பாடலிலும் கோதை அன்றைய வாழ்க்கை முறையையும் நாம் இன்றைய வாழ்க்கையில் பின்பற்ற வேண்டிய அற நெறிகளையும் எடுத்துரைக்கின்றாள்.</p>
   <div class="ta-grid">
-    <div><button class="ta-photo" data-zoom="images/stickers.jpg"><img src="images/stickers.jpg" alt="Spiritual Take Away stickers pasted in a notebook" loading="lazy"></button>
+    <div><div class="ta-photos">
+        <button class="ta-photo" data-zoom="images/stickers-1.jpg"><img src="images/stickers-1.jpg" alt="Spiritual Take Away sticker sheets with the Thiruppavai book" loading="lazy"></button>
+        <button class="ta-photo" data-zoom="images/stickers-2-full.jpg"><img src="images/stickers-2.jpg" alt="Printed Spiritual Take Away stickers, ready to cut" loading="lazy"></button>
+      </div>
       <small>லேப்டாப், ஃப்ரிட்ஜ், டைரி — எங்கும் ஒட்டி, தினமும் நினைவில் கொள்ள. Stick them on your laptop, fridge or diary — a daily reminder.</small></div>
     <ul class="lessons">
       <li><b>நல்லவை யாவும் நன்னாளில் தொடங்குங்கள்!</b><span>Start good things at the right time</span></li>
